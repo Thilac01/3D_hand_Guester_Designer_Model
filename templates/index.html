@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Hand Gesture Interface</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- UI Overlay -->
+    <div id="ui-container">
+        <header>
+            <h1>Antigravity 3D Hand Control</h1>
+            <p>Upload a model and control it with your hand.</p>
+        </header>
+
+        <div id="controls-panel">
+            <div class="upload-box" id="drop-zone">
+                <span class="material-icons">cloud_upload</span>
+                <p>Drag & Drop or Click to Upload</p>
+                <p class="sub-text">Supported: STL, OBJ, GLB (SLDPRT/ASM requires conversion)</p>
+                <input type="file" id="file-input" hidden accept=".stl,.obj,.glb,.gltf,.sldprt,.sldasm">
+            </div>
+
+            <div class="status-panel">
+                <div class="status-item">
+                    <span class="label">Hand Tracking:</span>
+                    <span id="status-tracking" class="badge generic">Initializing...</span>
+                </div>
+                <div class="status-item">
+                    <span class="label">Gesture:</span>
+                    <span id="status-gesture" class="badge neutral">None</span>
+                </div>
+                <div class="status-item">
+                    <span class="label">Action:</span>
+                    <span id="status-action" class="badge neutral">Idle</span>
+                </div>
+            </div>
+
+            <!-- Camera Selection -->
+            <div class="camera-select-container">
+                <label for="camera-select" class="sub-text">Camera Source</label>
+                <select id="camera-select" class="modern-select">
+                    <option value="" disabled selected>Loading cameras...</option>
+                </select>
+            </div>
+
+            <!-- Webcam Preview (Small) -->
+            <div class="webcam-container">
+                <video id="webcam" autoplay playsinline muted></video>
+                <canvas id="output_canvas"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3D Canvas -->
+    <div id="canvas-container"></div>
+
+    <!-- Action Indicator (Floating) -->
+    <div id="action-indicator" class="hidden">
+        <span class="material-icons" id="indicator-icon">pan_tool</span>
+        <span id="indicator-text">Grip Detected</span>
+    </div>
+
+    <!-- CAD Toolbar -->
+    <div id="cad-toolbar">
+        <div class="tool-group">
+            <span class="group-label">Sketch</span>
+            <button class="tool-btn" id="btn-rect" title="Rectangle">
+                <span class="material-icons">check_box_outline_blank</span>
+            </button>
+            <button class="tool-btn" id="btn-circle" title="Circle">
+                <span class="material-icons">radio_button_unchecked</span>
+            </button>
+        </div>
+        <div class="tool-group">
+            <span class="group-label">Features</span>
+            <button class="tool-btn" id="btn-extrude" title="Extrude Boss/Base">
+                <span class="material-icons">view_in_ar</span>
+            </button>
+            <button class="tool-btn" id="btn-cut" title="Extrude Cut">
+                <span class="material-icons">layers_clear</span>
+            </button>
+        </div>
+        <div class="tool-group">
+            <span class="group-label">Mode</span>
+            <span id="current-mode" class="badge generic">VIEW</span>
+        </div>
+    </div>
+
+    <!-- Dimension Input Modal -->
+    <div id="dimension-modal" class="hidden">
+        <div class="modal-content">
+            <h3>Enter Dimensions</h3>
+            <p class="sub-text">Hand gesture complete. Fine-tune values:</p>
+            <div id="dim-inputs">
+                <!-- Inputs injected by JS -->
+            </div>
+            <div class="modal-actions">
+                <button id="btn-confirm-dim">Confirm</button>
+                <button id="btn-cancel-dim" class="secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Import Maps for Modules -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+
+    <!-- Main Logic -->
+    <script type="module" src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+
+</html>
